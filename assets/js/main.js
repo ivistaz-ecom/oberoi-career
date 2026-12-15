@@ -1,5 +1,6 @@
 {
   const body = document.body;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- Menu ---------- */
   const menu = document.getElementById('menu');
@@ -111,8 +112,7 @@
      Content is visible by default. Only when this script runs does it hide
      sections below the fold, and every path below makes sure they come back. */
   const items = [...document.querySelectorAll('.reveal')];
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const show = el => el.classList.add('in');
+    const show = el => el.classList.add('in');
   const showAll = () => items.forEach(show);
 
   if (reduce || !('IntersectionObserver' in window)) {
@@ -138,5 +138,52 @@
     check();
     // If the observer never reports at all, show everything.
     setTimeout(() => { if (!heard) showAll(); }, 1500);
+  }
+
+  /* Open the menu section that holds the current page */
+  const cur = menu.querySelector('.m-sub a.is-current');
+  if (cur) cur.closest('li').parentElement.closest('li').querySelector('.m-toggle').setAttribute('aria-expanded', 'true');
+
+  /* ---------- Life at Oberoi, Option 1: sticky story list ---------- */
+  const sp = document.querySelector('.sp');
+  if (sp) {
+    const navItems = [...sp.querySelectorAll('.sp-item')];
+    const figs = [...sp.querySelectorAll('.sp-fig')];
+    const wide = matchMedia('(min-width: 901px)');
+    let active = 0, ticking = false;
+
+    const setActive = i => {
+      if (i === active) return;
+      active = i;
+      navItems.forEach((n, k) => n.classList.toggle('is-active', k === i));
+    };
+    navItems.forEach((n, k) => n.querySelector('h3').addEventListener('click', () => {
+      figs[k].scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+    }));
+
+    const update = () => {
+      ticking = false;
+      if (!wide.matches) return;
+      const mid = innerHeight / 2;
+      let best = 0, bestD = Infinity;
+      figs.forEach((f, k) => {
+        const r = f.getBoundingClientRect();
+        const d = (r.top + r.height / 2) - mid;          // distance of photo centre from screen centre
+        if (Math.abs(d) < bestD) { bestD = Math.abs(d); best = k; }
+        if (!reduce) {
+          const t = Math.max(-1, Math.min(1, d / innerHeight));
+          const frame = f.firstElementChild;
+          frame.style.setProperty('--py', (t * -40).toFixed(1));   // frame drifts slower than the page
+          frame.style.setProperty('--iy', (t * 30).toFixed(1));    // photo moves inside its frame
+          frame.style.setProperty('--ps', (1 - Math.abs(t) * 0.08).toFixed(3));
+          frame.style.setProperty('--po', (1 - Math.abs(t) * 0.45).toFixed(3));
+        }
+      });
+      setActive(best);
+    };
+    const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+    addEventListener('scroll', onScroll, { passive: true });
+    addEventListener('resize', onScroll);
+    update();
   }
 }
