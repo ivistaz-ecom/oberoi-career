@@ -94,7 +94,8 @@ body.menu-open .menu-scrim{opacity:1;visibility:visible}
 @media(max-width:600px){.mute{right:10px;bottom:12px}}
 
 /* ---------- Section titles ---------- */
-.section{padding:clamp(56px,8vw,80px) 0 0}
+.section{padding:clamp(56px,8vw,80px) 0 20px}
+#learn{padding-bottom:80px}
 .title{text-align:center;margin-bottom:clamp(28px,4vw,44px)}
 .title .pre{display:block;font:300 clamp(30px,3.6vw,44px)/1 var(--display);color:#111;letter-spacing:-.01em}
 .title .big{display:block;font:300 clamp(72px,10vw,124px)/.92 var(--display);color:var(--navy);letter-spacing:-.035em;margin-top:2px}
