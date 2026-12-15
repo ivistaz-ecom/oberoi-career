@@ -108,7 +108,7 @@
   });
 
   /* ---------- Entrance animation ---------- */
-  const items = document.querySelectorAll('.reveal, .split, .craft-body');
+  const items = document.querySelectorAll('.reveal');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if ('IntersectionObserver' in window && !reduce) {
     const io = new IntersectionObserver(entries => {
@@ -123,20 +123,4 @@
     items.forEach(el => el.classList.add('in'));
   }
 
-  /* Home 2: Shape your Career image opens out as it scrolls into view */
-  const media = document.querySelector('.craft-media');
-  if (media && !reduce) {
-    let ticking = false;
-    const update = () => {
-      ticking = false;
-      const r = media.getBoundingClientRect();
-      const vh = innerHeight;
-      // 0 when the image top meets the bottom of the screen, 1 once its centre reaches the middle
-      const p = Math.min(1, Math.max(0, (vh - r.top) / (vh / 2 + r.height / 2)));
-      media.style.setProperty('--p', p.toFixed(3));
-    };
-    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
-    addEventListener('resize', update);
-    update();
-  }
 }
