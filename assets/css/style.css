@@ -70,6 +70,7 @@ body.menu-open .menu-scrim{opacity:1;visibility:visible}
 /* ---------- Hero ---------- */
 .hero{position:relative;background:#111;color:#fff}
 .hero-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;height:650px}
+@media(min-width:1600px){.hero-track{height:750px}}
 @media(max-width:600px){.hero-track{height:min(650px,62svh)}}
 .hero-track::-webkit-scrollbar{display:none}
 .hero-slide{flex:0 0 100%;scroll-snap-align:start;position:relative}
@@ -146,10 +147,11 @@ body.menu-open .menu-scrim{opacity:1;visibility:visible}
 @media(max-width:480px){.foot-grid{grid-template-columns:minmax(0,1fr)}}
 
 /* ---------- Entrance animation (subtle) ---------- */
-.reveal{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.anim .reveal{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.anim .reveal.in{opacity:1;transform:none}
 
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .reveal{opacity:1;transform:none;transition:none}
+  .anim .reveal{opacity:1;transform:none;transition:none}
   .menu,.m-sub,.card img{transition:none}
 }

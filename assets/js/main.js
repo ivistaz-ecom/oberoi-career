@@ -107,20 +107,36 @@
     if (e.key === 'Escape' && body.classList.contains('menu-open')) closeMenu();
   });
 
-  /* ---------- Entrance animation ---------- */
-  const items = document.querySelectorAll('.reveal');
+  /* ---------- Entrance animation ----------
+     Content is visible by default. Only when this script runs does it hide
+     sections below the fold, and every path below makes sure they come back. */
+  const items = [...document.querySelectorAll('.reveal')];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if ('IntersectionObserver' in window && !reduce) {
-    const io = new IntersectionObserver(entries => {
-      entries.forEach(en => {
-        if (en.isIntersecting || en.boundingClientRect.top < 0) {
-          en.target.classList.add('in'); io.unobserve(en.target);
-        }
-      });
-    }, { threshold: 0, rootMargin: '0px 0px -8% 0px' });
-    items.forEach(el => io.observe(el));
-  } else {
-    items.forEach(el => el.classList.add('in'));
-  }
+  const show = el => el.classList.add('in');
+  const showAll = () => items.forEach(show);
 
+  if (reduce || !('IntersectionObserver' in window)) {
+    showAll();
+  } else {
+    document.documentElement.classList.add('anim');
+    let heard = false;
+    const io = new IntersectionObserver(entries => {
+      heard = true;
+      entries.forEach(en => {
+        if (en.isIntersecting || en.boundingClientRect.top < 0) { show(en.target); io.unobserve(en.target); }
+      });
+    }, { threshold: 0 });
+    items.forEach(el => io.observe(el));
+
+    // Backup check on scroll, for viewers where the observer is unreliable.
+    const check = () => {
+      const h = window.innerHeight || document.documentElement.clientHeight;
+      items.forEach(el => { if (!el.classList.contains('in') && el.getBoundingClientRect().top < h * 0.95) show(el); });
+    };
+    addEventListener('scroll', check, { passive: true });
+    addEventListener('resize', check);
+    check();
+    // If the observer never reports at all, show everything.
+    setTimeout(() => { if (!heard) showAll(); }, 1500);
+  }
 }
