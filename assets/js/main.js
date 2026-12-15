@@ -186,4 +186,25 @@
     addEventListener('resize', onScroll);
     update();
   }
+
+  /* ---------- Home 2: stacked Learn cards shrink as the next one slides over ---------- */
+  const cards = [...document.querySelectorAll('.stack-card')];
+  if (cards.length && !reduce) {
+    let tick = false;
+    const run = () => {
+      tick = false;
+      cards.forEach((c, k) => {
+        const next = cards[k + 1];
+        if (!next || innerWidth <= 700) { c.style.removeProperty('--s'); c.style.removeProperty('--b'); return; }
+        const a = c.getBoundingClientRect(), b = next.getBoundingClientRect();
+        // 0 while the next card is a full card-height away, 1 once it covers this one
+        const p = Math.min(1, Math.max(0, 1 - (b.top - a.top) / a.height));
+        c.style.setProperty('--s', (1 - p * 0.06).toFixed(3));
+        c.style.setProperty('--b', (1 - p * 0.45).toFixed(3));
+      });
+    };
+    addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(run); } }, { passive: true });
+    addEventListener('resize', run);
+    run();
+  }
 }
