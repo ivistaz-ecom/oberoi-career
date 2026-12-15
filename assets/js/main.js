@@ -31,63 +31,76 @@
     t.setAttribute('aria-expanded', String(willOpen));
   }));
 
-  /* ---------- Hero carousel ---------- */
+  /* ---------- Hero: autoplay film, then 5s slideshow ---------- */
   const track = document.querySelector('.hero-track');
   if (track) {
     const slides = [...track.children];
+    const video = track.querySelector('.hero-video');
+    const muteBtn = document.querySelector('.mute');
     const dots = document.querySelector('.hero-dots');
+    const SLIDE_MS = 5000;
     dots.innerHTML = slides.map((_, i) =>
       `<button type="button" aria-label="Go to slide ${i + 1}"></button>`).join('');
     const dotBtns = [...dots.children];
-    let current = 0;
+    let current = 0, timer = null, videoFailed = false;
 
+    const schedule = () => {
+      clearTimeout(timer);
+      const onVideo = slides[current].contains(video);
+      if (onVideo && !videoFailed) {
+        // Film plays from the start; the slideshow resumes when it ends.
+        try { video.currentTime = 0; } catch (e) {}
+        const p = video.play();
+        if (p && p.catch) p.catch(() => { timer = setTimeout(() => go(current + 1), SLIDE_MS); });
+      } else {
+        if (video) video.pause();
+        timer = setTimeout(() => go(current + 1), SLIDE_MS);
+      }
+    };
     const go = i => {
-      current = (i + slides.length) % slides.length;
+      const next = (i + slides.length) % slides.length;
+      if (next === current) return schedule();
+      current = next;
       track.scrollTo({ left: slides[current].offsetLeft, behavior: 'smooth' });
+      mark();
+      schedule();
     };
-    const mark = () => {
-      current = Math.round(track.scrollLeft / track.clientWidth);
-      dotBtns.forEach((d, i) => d.setAttribute('aria-current', String(i === current)));
-    };
+    const mark = () => dotBtns.forEach((d, i) => d.setAttribute('aria-current', String(i === current)));
+
+    let scrollEnd;
+    track.addEventListener('scroll', () => {
+      clearTimeout(scrollEnd);
+      scrollEnd = setTimeout(() => {
+        const i = Math.round(track.scrollLeft / track.clientWidth);
+        if (i !== current) { current = i; mark(); schedule(); }
+      }, 120);
+    }, { passive: true });
+
     dotBtns.forEach((d, i) => d.addEventListener('click', () => go(i)));
     document.querySelector('.hero-arrow.prev').addEventListener('click', () => go(current - 1));
     document.querySelector('.hero-arrow.next').addEventListener('click', () => go(current + 1));
-    track.addEventListener('scroll', () => requestAnimationFrame(mark), { passive: true });
     track.addEventListener('keydown', e => {
       if (e.key === 'ArrowRight') { e.preventDefault(); go(current + 1); }
       if (e.key === 'ArrowLeft') { e.preventDefault(); go(current - 1); }
     });
+
+    if (video) {
+      video.muted = true;
+      video.addEventListener('ended', () => go(current + 1));
+      video.addEventListener('error', () => {
+        // If the film can't load, show its poster for one slide length and carry on.
+        videoFailed = true;
+        if (slides[current].contains(video)) { clearTimeout(timer); timer = setTimeout(() => go(current + 1), SLIDE_MS); }
+      });
+      muteBtn.addEventListener('click', () => {
+        video.muted = !video.muted;
+        muteBtn.setAttribute('aria-pressed', String(video.muted));
+        muteBtn.setAttribute('aria-label', video.muted ? 'Unmute video' : 'Mute video');
+        if (!video.muted && video.paused && slides[current].contains(video)) video.play().catch(() => {});
+      });
+    }
     mark();
-  }
-
-  /* ---------- Video dialog ---------- */
-  const modal = document.querySelector('.video-modal');
-  const playBtn = document.querySelector('.play');
-  if (modal && playBtn) {
-    const video = modal.querySelector('video');
-    const fallback = modal.querySelector('.video-fallback');
-    const showFallback = () => fallback.classList.add('show');
-    video.addEventListener('error', showFallback, true);
-    video.querySelector('source')?.addEventListener('error', showFallback);
-
-    const close = () => {
-      modal.classList.remove('open');
-      video.pause();
-      body.classList.remove('no-scroll');
-      playBtn.focus();
-    };
-    playBtn.addEventListener('click', () => {
-      modal.classList.add('open');
-      body.classList.add('no-scroll');
-      modal.querySelector('.video-close').focus();
-      const p = video.play();
-      if (p && p.catch) p.catch(() => {});
-    });
-    modal.querySelector('.video-close').addEventListener('click', close);
-    modal.addEventListener('click', e => { if (e.target === modal) close(); });
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape' && modal.classList.contains('open')) close();
-    });
+    schedule();
   }
 
   document.addEventListener('keydown', e => {
@@ -95,15 +108,35 @@
   });
 
   /* ---------- Entrance animation ---------- */
-  const items = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
+  const items = document.querySelectorAll('.reveal, .split, .craft-body');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if ('IntersectionObserver' in window && !reduce) {
     const io = new IntersectionObserver(entries => {
       entries.forEach(en => {
-        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+        if (en.isIntersecting || en.boundingClientRect.top < 0) {
+          en.target.classList.add('in'); io.unobserve(en.target);
+        }
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    }, { threshold: 0, rootMargin: '0px 0px -8% 0px' });
     items.forEach(el => io.observe(el));
   } else {
     items.forEach(el => el.classList.add('in'));
+  }
+
+  /* Home 2: Shape your Career image opens out as it scrolls into view */
+  const media = document.querySelector('.craft-media');
+  if (media && !reduce) {
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const r = media.getBoundingClientRect();
+      const vh = innerHeight;
+      // 0 when the image top meets the bottom of the screen, 1 once its centre reaches the middle
+      const p = Math.min(1, Math.max(0, (vh - r.top) / (vh / 2 + r.height / 2)));
+      media.style.setProperty('--p', p.toFixed(3));
+    };
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    addEventListener('resize', update);
+    update();
   }
 }
