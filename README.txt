@@ -16,7 +16,7 @@ real-people.html  Real people. Real stories. (menu: Life at Oberoi). More Journe
 internships.html  Internships (menu: Careers at Oberoi).
 CSS/JS are now assets/css/oberoi-5.css and assets/js/oberoi-5.js.
 
-Page content inside <main> is Lorem Ipsum (same word lengths as the real copy). Menu, footer and buttons keep real labels.
+Descriptions inside <main> are Lorem Ipsum (same word lengths); headings, subheadings, eyebrows, names and roles keep the real copy. Menu, footer and buttons keep real labels.
 The real-copy version is in oberoi-careers-site-original-copy.zip.
 
 Internal links use clean URLs (life-1, not life-1.html; home is ./). The server must map /page to page.html.
