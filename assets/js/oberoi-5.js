@@ -207,4 +207,44 @@
     addEventListener('resize', run);
     run();
   }
+
+  /* ---------- Real people: featured stories slider ---------- */
+  const rpTrack = document.querySelector('.rp-track');
+  if (rpTrack) {
+    const slides = [...rpTrack.children];
+    const idx = () => Math.round(rpTrack.scrollLeft / rpTrack.clientWidth);
+    const goTo = i => {
+      const n = (i + slides.length) % slides.length;
+      rpTrack.scrollTo({ left: slides[n].offsetLeft, behavior: reduce ? 'auto' : 'smooth' });
+    };
+    document.querySelector('.rp-arrow.prev').addEventListener('click', () => goTo(idx() - 1));
+    document.querySelector('.rp-arrow.next').addEventListener('click', () => goTo(idx() + 1));
+    rpTrack.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); goTo(idx() + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(idx() - 1); }
+    });
+  }
+
+  /* ---------- Real people: More Journeys cards float up one by one ---------- */
+  const jr = [...document.querySelectorAll('.jr-card')];
+  if (jr.length && !reduce) {
+    const grid = document.querySelector('.jr-grid');
+    let jt = false;
+    const ease = t => 1 - Math.pow(1 - t, 3);
+    const runJ = () => {
+      jt = false;
+      const r = grid.getBoundingClientRect();
+      // 0 when the grid top reaches the bottom of the screen, 1 when it is ~40% up the screen
+      const p = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight * 0.6)));
+      jr.forEach((c, k) => {
+        const start = k * 0.16, span = 0.5;
+        const t = ease(Math.min(1, Math.max(0, (p - start) / span)));
+        c.style.setProperty('--jy', ((1 - t) * 90).toFixed(1));
+        c.style.setProperty('--jo', t.toFixed(3));
+      });
+    };
+    addEventListener('scroll', () => { if (!jt) { jt = true; requestAnimationFrame(runJ); } }, { passive: true });
+    addEventListener('resize', runJ);
+    runJ();
+  }
 }

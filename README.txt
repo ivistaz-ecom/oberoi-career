@@ -11,3 +11,7 @@ Both homes are in the menu under Home; both Life options under Life at Oberoi; b
 Hero: 750px tall on large screens (1600px+ wide), 650px on laptops. The film streams from the DigitalOcean CDN link, autoplays muted
 (mute/unmute button bottom right). When it ends, the image slideshow runs at 5 seconds
 a slide and loops back to the film.
+
+real-people.html  Real people. Real stories. (menu: Life at Oberoi). More Journeys cards float up one by one with scroll.
+internships.html  Internships (menu: Careers at Oberoi).
+CSS/JS are now assets/css/oberoi-5.css and assets/js/oberoi-5.js.
