@@ -15,3 +15,6 @@ a slide and loops back to the film.
 real-people.html  Real people. Real stories. (menu: Life at Oberoi). More Journeys cards float up one by one with scroll.
 internships.html  Internships (menu: Careers at Oberoi).
 CSS/JS are now assets/css/oberoi-5.css and assets/js/oberoi-5.js.
+
+Page content inside <main> is Lorem Ipsum (same word lengths as the real copy). Menu, footer and buttons keep real labels.
+The real-copy version is in oberoi-careers-site-original-copy.zip.
