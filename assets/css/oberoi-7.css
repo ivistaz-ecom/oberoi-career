@@ -408,3 +408,16 @@ body.menu-open .menu-scrim{opacity:1;visibility:visible}
 @media(max-width:760px){.rp-hero>img{width:100%;object-position:70% 30%}.in-facts-wrap{margin-top:24px}.in-hero{padding-bottom:12px}}
 
 @media(min-width:761px){.rp-hero>img,.in-hero>img{width:50%}.rp-hero .l1-hero-copy>*,.in-hero .l1-hero-copy>*{max-width:min(440px,36vw)}.rp-hero .l1-hero-copy h1,.in-hero .l1-hero-copy h1{max-width:min(440px,36vw)}}
+/* Dec 18 redesign: full banner + centred intro on Real People and Internships */
+.rp-banner img{object-position:center top}
+.in-banner img{object-position:center 30%}
+.rp-intro,.in-intro{padding:56px 0 0}
+.rp-intro h1,.in-intro h1{font-size:clamp(32px,3.6vw,48px);max-width:none}
+.rp-intro p:last-child,.in-intro p:last-child{max-width:620px;font-size:15px}
+.in-intro .eyebrow{letter-spacing:.02em}
+.real-people .rp-stories{padding-top:44px}
+.in-facts-wrap{margin-top:44px}
+.in-facts{text-align:center;grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr) minmax(0,1.6fr)}
+.in-facts dd{font-size:17px}
+@media(max-width:760px){.in-facts-wrap{margin-top:32px}.rp-intro,.in-intro{padding-top:40px}}
+@media(max-width:760px){.in-facts{grid-template-columns:minmax(0,1fr)}}
