@@ -250,4 +250,31 @@
     addEventListener('resize', runJ);
     runJ();
   }
+
+  /* ---------- Accordions: + when closed, - when open ---------- */
+  document.querySelectorAll('.acc-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.acc');
+      const open = !item.classList.contains('is-open');
+      item.classList.toggle('is-open', open);
+      btn.setAttribute('aria-expanded', String(open));
+    });
+  });
+
+  /* ---------- Build your career: pick a statement, show its path ---------- */
+  const opts = [...document.querySelectorAll('.byc-opt')];
+  if (opts.length) {
+    const panels = [...document.querySelectorAll('.byc-panel')];
+    const pick = i => {
+      opts.forEach((o, k) => { o.classList.toggle('is-on', k === i); o.setAttribute('aria-selected', String(k === i)); });
+      panels.forEach((p, k) => { p.hidden = k !== i; });
+    };
+    opts.forEach((o, i) => {
+      o.addEventListener('click', () => pick(i));
+      o.addEventListener('keydown', e => {
+        const d = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? -1 : 0;
+        if (d) { e.preventDefault(); const n = (i + d + opts.length) % opts.length; pick(n); opts[n].focus(); }
+      });
+    });
+  }
 }
