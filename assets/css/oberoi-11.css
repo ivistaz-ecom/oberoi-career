@@ -691,3 +691,22 @@ body.menu-open .menu-scrim{opacity:1;visibility:visible}
 .or{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px}
 .or::before,.or::after{content:"";position:static;flex:none;width:0;height:clamp(60px,9vw,90px);border-left:1px solid #C2B48A}
 @media(max-width:760px){.or{flex-direction:row;height:70px;gap:20px}.or::before,.or::after{height:0;width:60px;border-left:0;border-top:1px solid #C2B48A}}
+
+/* ===== Dec 23: one size per kind of text, on every page ===== */
+main .eyebrow.gold.spaced,main .in-intro .eyebrow.gold,main .np-intro .eyebrow.gold,main .rp-intro .eyebrow.gold{font:500 18px/1.3 var(--body)!important;letter-spacing:.16em!important}
+main .in-intro .eyebrow.gold{letter-spacing:.16em}
+@media(max-width:760px){main .eyebrow.gold.spaced,main .in-intro .eyebrow.gold{font-size:15px!important}}
+main .np-head h2,main .in-elig h2,main .in-apply h2,main .in-work h2,main .jr-head h2,main .rise-center h2{font:300 clamp(32px,3.6vw,48px)/1.1 var(--display);letter-spacing:-.025em}
+main .l2-card h2,main .np-band h2,main .rise-inner h2{font:300 clamp(24px,2.4vw,30px)/1.15 var(--display);letter-spacing:-.01em}
+main .l2-intro p:not(.eyebrow):not(.np-talk),main .sub,main .rise-center p,main .in-work-grid p:not(.eyebrow):not(.np-label):not(.np-list),main .l2-card p,main .np-band p:not(.eyebrow):not(.band-small),main .in-ways p:not(.np-label):not(.np-list){font-size:16px}
+main .in-facts dt{font-size:14px}
+main .in-facts dd{font-size:18px}
+main .in-ways h3,main .np-box h3,main .np-imgcard h3,main .sc-card h3{font:300 24px/1.2 var(--display)}
+/* space under the facts box when a tinted section follows it */
+.in-facts-wrap+.np-sec,.in-facts-wrap+section{margin-top:clamp(56px,7vw,90px)}
+/* Learn and Advance: keep the quote's line clear of the Previous / Up next line */
+.la-quote{padding-bottom:clamp(48px,6vw,80px)}
+.la-quote .l2-quote-inner{grid-template-columns:clamp(130px,15vw,187px) minmax(0,1fr)}
+.la-quote+.np-pn .pn-grid{border-top:0;padding-top:0}
+main .np-head .sub,main .in-apply .sub,main.build-career .rise-center p{font-size:16px}
+main .la-cards .l2-card h2{font-size:clamp(24px,2.4vw,30px)}
