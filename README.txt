@@ -10,7 +10,7 @@ Pages
   early-careers.html, team-roles.html, executive-roles.html   (Careers at Oberoi)
   learn-and-advance.html, build-your-career.html, scholarships.html  (Learn and Advance)
 
-Assets: assets/css/oberoi-11.css, assets/js/oberoi-11.js, assets/img/
+Assets: assets/css/oberoi-12.css, assets/js/oberoi-11.js, assets/img/
 Internal links use clean URLs (life, not life.html; home is ./). The server must map /page to page.html.
 Menu items without a page yet (Recognition, Benefits, Early Careers, etc.) point to the home page sections.
 The hero film streams from the CDN; when it ends, the image slideshow runs at 5s per slide.
