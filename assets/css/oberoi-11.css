@@ -613,21 +613,46 @@ body.menu-open .menu-scrim{opacity:1;visibility:visible}
 .sc-tagline .tag{margin-right:10px;font-size:11px}
 @media(max-width:600px){.sc-elig{padding:6px 20px}.sc-elig>div{grid-template-columns:minmax(0,1fr);gap:6px}}
 .sc-dates{margin:-20px auto 40px}
-.sc-road{list-style:none;margin:0 auto;padding:0;max-width:600px;position:relative}
-.sc-road::before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:1px solid #ddd}
-.sc-road li{position:relative;display:flex;margin-bottom:-14px}
-.sc-road li:nth-child(odd){justify-content:flex-start;padding-right:calc(50% + 24px)}
-.sc-road li:nth-child(even){justify-content:flex-end;padding-left:calc(50% + 24px)}
-.sc-road li:nth-child(even){margin-top:-0px}
-.sc-n{position:absolute;left:50%;top:14px;transform:translateX(-50%);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1px solid #d4ae46;background:#fff;color:#c9a13b;font-size:14px;z-index:1}
-.sc-step{width:100%;background:#fff;border:1px solid #ece6d9;border-radius:6px;padding:14px 16px;box-shadow:0 8px 18px rgba(40,30,10,.04)}
-.sc-step h3{font:300 16px/1.3 var(--display);color:var(--navy);margin:0 0 4px}
-.sc-step p{margin:0 0 6px;font-size:14px;color:#333}
-.sc-step .tag{font-size:10px;margin:4px 0 6px}
-.sc-date{color:#c9a13b!important;font-weight:500;font-size:13px!important}
-.sc-road li{margin-bottom:12px}
-.sc-road li:nth-child(n+2){margin-top:-38px}
-@media(max-width:700px){.sc-road::before{left:15px}.sc-road li:nth-child(n){padding:0 0 0 48px;justify-content:flex-start;margin-top:0}.sc-n{left:15px}}
+/* How to apply: four stages on one winding gold line */
+.hta,.hta-steps{list-style:none;margin:0;padding:0}
+.hta{max-width:1012px;margin:0 auto}
+.hta-stage{position:relative;padding:36px 78px 40px 59px}
+.hta-stage+.hta-stage{margin-top:-2px}
+.hta-stage::before{content:"";position:absolute;inset:0 0 0 80px;border:2px solid #d4ae46;border-left:0;border-radius:0 80px 80px 0;pointer-events:none}
+.hta-stage:nth-child(odd){padding-left:75px;padding-right:36px}
+.hta-stage:nth-child(odd)::before{inset:0 80px 0 0;border:2px solid #d4ae46;border-right:0;border-radius:80px 0 0 80px}
+.hta-dots{position:absolute;top:13px;right:13px;width:41.5%;height:calc(100% - 26px);overflow:visible;clip-path:inset(-2px -2px -2px 0);pointer-events:none}
+.hta-stage:nth-child(odd) .hta-dots{right:auto;left:13px;clip-path:inset(-2px 0 -2px -2px)}
+.hta-dots rect{stroke:#e3d296;stroke-width:1.5;stroke-dasharray:2 4}
+.hta-in{position:relative}
+.hta-head{display:flex;align-items:center;gap:8px;margin-bottom:20px}
+.hta-ico{flex:none;width:65px;height:65px}
+.hta-head h3{font:300 32px/1.1 var(--display);letter-spacing:-.025em;color:var(--navy)}
+.hta-head h3 span{display:block;margin-bottom:3px;font:500 14px/1.3 var(--body);letter-spacing:0;color:#86691a}
+.hta-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 36px}
+.hta-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}
+.hta-n{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#d4ae46;color:var(--navy);font:500 14px/1 var(--body)}
+.hta-date{padding:4px 10px;border-radius:5px;background:#efe3bd;color:#5c4710;font:500 13px/16px var(--body);white-space:nowrap}
+.hta-steps h4{margin:0 0 8px;font:500 16px/21px var(--body);letter-spacing:-.005em;color:var(--navy)}
+.hta-steps h5{margin:12px 0 1px;font:500 14px/20px var(--body);color:#86691a}
+.hta-steps p{margin:0;font-size:14px;line-height:20px;letter-spacing:-.018em;color:#333}
+.hta-1 .hta-in{display:grid;grid-template-columns:194px minmax(0,530px)}
+.hta-1 .hta-head{align-self:start;margin:0}
+.hta-1 .hta-steps{grid-template-columns:minmax(0,1fr)}
+.hta-3 .hta-steps{grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 22px}
+.hta-4 .hta-steps{grid-template-columns:minmax(0,2.2fr) minmax(0,1fr) minmax(0,1fr);gap:32px 24px}
+@media(max-width:1000px){.hta-3 .hta-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* small screens: the line runs straight down the left side */
+@media(max-width:760px){
+  .hta{border-left:2px solid #d4ae46}
+  .hta-stage:nth-child(n){padding:0 0 44px 22px;margin:0}
+  .hta-stage:last-child{padding-bottom:4px}
+  .hta-stage::before,.hta-dots{display:none}
+  .hta-1 .hta-in{display:block}
+  .hta-stage .hta-head{margin:0 0 18px -8px}
+  .hta-head h3{font-size:28px}
+  .hta-stage .hta-steps{grid-template-columns:minmax(0,1fr);gap:26px}
+}
 .faq{max-width:1012px;margin:0 auto;display:flex;flex-direction:column;gap:8px}
 .faq-item{background:#fff;border:1px solid #ece6d9;border-radius:6px}
 .faq-q{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px 22px}
@@ -663,7 +688,6 @@ body.menu-open .menu-scrim{opacity:1;visibility:visible}
 .in-ways .np-label{font-size:14px!important;margin:0 0 8px!important}
 .np-elig .in-elig-card p:not(.big):not(.lbl){font-size:16px}
 .np-elig .in-elig-card .lbl{font-size:13px;margin-bottom:4px}
-.sc-road{max-width:960px}
 .np-head .sub{max-width:840px}
 .build-career .rise-center p{font-size:15px}
 @media(max-width:760px){.np-facts>div{padding:14px 22px}.np-facts dd{font-size:16px}.np-intro h1{font-size:30px}}
