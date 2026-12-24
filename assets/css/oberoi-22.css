@@ -975,3 +975,12 @@ main .fn-label{margin:0 0 16px!important;padding-bottom:14px!important;color:#CB
 .hwh-look-media{margin-top:0;top:110px}
 .hwh-look-media figure{aspect-ratio:560/995;max-height:calc(100vh - 140px);border-radius:0;overflow:hidden}
 @media(max-width:760px){.hwh-look-media figure{aspect-ratio:4/5;max-height:none}}
+/* What we offer: keep cards, heading and arrows on one grid at every width */
+.hwh-offer-head{margin-right:0}
+.hwh-card{clip-path:inset(0 round 16px);isolation:isolate}
+@media(min-width:761px) and (max-width:1300px){.hwh-offer-head{margin-right:min(0px,calc(30px - (100vw - 1014px)/2))}}
+@media(min-width:1301px){
+  .hwh-track{padding-inline:calc((100% - 1014px)/2);scroll-padding-inline:calc((100% - 1014px)/2);grid-auto-columns:calc((1014px - 80px)/3)}
+}
+.hwh-card{clip-path:none;isolation:auto;transform:translateZ(0)}
+.hwh-card figure,.hwh-card img{border-radius:16px 16px 0 0}
