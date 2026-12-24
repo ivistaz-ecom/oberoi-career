@@ -984,3 +984,17 @@ main .fn-label{margin:0 0 16px!important;padding-bottom:14px!important;color:#CB
 }
 .hwh-card{clip-path:none;isolation:auto;transform:translateZ(0)}
 .hwh-card figure,.hwh-card img{border-radius:16px 16px 0 0}
+/* Hiring process: five equal steps inside the content width, bar fills to the end */
+.hwh .hwh-steps{margin:30px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.hwh .hwh-steps li{min-width:0}
+.hwh .hwh-step,.hwh .hwh-step.is-on{padding:16px 14px 20px;border:1px solid transparent}
+.hwh .hwh-step.is-on{border-color:#242054}
+.hwh .hwh-step h3{white-space:normal;font-size:clamp(18px,1.55vw,22px);line-height:1.15;overflow-wrap:break-word}
+.hwh .hwh-step p{font-size:15px}
+.hwh .hwh-bar span{width:calc(var(--p,.2)*100%)}
+@media(max-width:900px){
+  .hwh .hwh-steps{display:flex;overflow-x:auto;gap:12px}
+  .hwh .hwh-steps li{flex:0 0 62%}
+  .hwh .hwh-step h3{font-size:20px}
+}
+.hwh .hwh-step.is-on h3{font-weight:300;color:#242054}
