@@ -970,3 +970,4 @@ main .fn-label{margin:0 0 16px!important;padding-bottom:14px!important;color:#CB
 .ocld-elig .age-n{font:400 26px/1 var(--body);background:linear-gradient(90deg,#B7A36C,#D4AE46);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;vertical-align:-2px}
 .ocld-elig .in-elig-card p.age-line{line-height:1.6}
 @media(max-width:760px){.hwh .hwh-lead .hwh-split{grid-template-columns:minmax(0,1fr)}.hwh-lead .hwh-split p{width:auto!important}.hwh-belief .hwh-values br{display:none}}
+.kd .fn-label{border-bottom:0!important;padding-bottom:0!important}
