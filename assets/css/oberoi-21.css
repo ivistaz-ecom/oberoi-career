@@ -971,3 +971,7 @@ main .fn-label{margin:0 0 16px!important;padding-bottom:14px!important;color:#CB
 .ocld-elig .in-elig-card p.age-line{line-height:1.6}
 @media(max-width:760px){.hwh .hwh-lead .hwh-split{grid-template-columns:minmax(0,1fr)}.hwh-lead .hwh-split p{width:auto!important}.hwh-belief .hwh-values br{display:none}}
 .kd .fn-label{border-bottom:0!important;padding-bottom:0!important}
+/* Dec 24: portrait photos for "What we look for" */
+.hwh-look-media{margin-top:0;top:110px}
+.hwh-look-media figure{aspect-ratio:560/995;max-height:calc(100vh - 140px);border-radius:0;overflow:hidden}
+@media(max-width:760px){.hwh-look-media figure{aspect-ratio:4/5;max-height:none}}
