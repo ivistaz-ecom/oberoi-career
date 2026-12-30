@@ -998,3 +998,11 @@ main .fn-label{margin:0 0 16px!important;padding-bottom:14px!important;color:#CB
   .hwh .hwh-step h3{font-size:20px}
 }
 .hwh .hwh-step.is-on h3{font-weight:300;color:#242054}
+/* Menu: parent label links to its Overview page; the chevron opens the submenu */
+.m-head{display:flex;align-items:flex-start;gap:0}
+.m-head .m-toggle{width:auto;flex:none;padding:18px 10px 20px 14px;margin-left:-14px;cursor:pointer}
+.m-plink{flex:1;padding:18px 0 20px;text-decoration:none;color:var(--navy);font:400 20px/24px var(--body);transition:color .2s}
+.m-plink:hover{color:#4a4590}
+.m-plink.is-current{color:var(--muted)}
+.m-head:has(.m-toggle[aria-expanded=true]) .m-plink:not(:hover){color:var(--muted)}
+.m-head:has(.m-toggle[aria-expanded=true])+.m-sub{grid-template-rows:1fr}
