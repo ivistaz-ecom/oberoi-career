@@ -32,6 +32,25 @@
     t.setAttribute('aria-expanded', String(willOpen));
   }));
 
+  /* Menu submenus open on hover (mouse and trackpad only) and close
+     3.5 seconds after the pointer leaves, so moving around feels smooth. */
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    const CLOSE_MS = 3500;
+    let closeTimer = 0;
+    toggles.forEach(t => {
+      const li = t.closest('li');
+      li.addEventListener('mouseenter', () => {
+        clearTimeout(closeTimer);
+        toggles.forEach(o => { if (o !== t) o.setAttribute('aria-expanded', 'false'); });
+        t.setAttribute('aria-expanded', 'true');
+      });
+      li.addEventListener('mouseleave', () => {
+        clearTimeout(closeTimer);
+        closeTimer = setTimeout(() => t.setAttribute('aria-expanded', 'false'), CLOSE_MS);
+      });
+    });
+  }
+
   /* ---------- Hero: autoplay film, then 5s slideshow ---------- */
   const track = document.querySelector('.hero-track');
   if (track) {

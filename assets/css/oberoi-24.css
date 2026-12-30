@@ -56,7 +56,7 @@ body.menu-open .menu-scrim{opacity:1;visibility:visible}
 .m-toggle .chev{flex:none;width:10px;height:24px;transition:transform .25s}
 .m-toggle[aria-expanded=true]{color:var(--muted)}
 .m-toggle[aria-expanded=true] .chev{transform:rotate(180deg)}
-.m-sub{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
+.m-sub{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.4,0,.2,1)}
 .m-sub>ul{overflow:hidden;list-style:none;margin:0;padding:0 0 0 20px}
 .m-toggle[aria-expanded=true]+.m-sub{grid-template-rows:1fr}
 .m-sub li+li{border-top:1px solid var(--line-soft)}
